@@ -15,7 +15,11 @@ import {
   PlayCircle,
   Film,
   MessageSquare,
-  Layout
+  Layout,
+  Music2,
+  Footprints,
+  Headphones,
+  GraduationCap
 } from "lucide-react";
 import { useState } from "react";
 
@@ -28,6 +32,11 @@ const services = [
  {number:"6",icon:Film,title:"Entertainment & show development",description:"Show concepts, scripts, original character concepts and multimedia production planning."},
  {number:"7",icon:MessageSquare,title:"Creative direction & consulting",description:"Concept development, creative strategy, campaign planning and brand positioning."},
  {number:"8",icon:FileText,title:"Writing & storytelling",description:"Brand copy, scripts, original lyrics, articles and multilingual educational content."},
+ {number:"9",icon:Music2,title:"Songwriting & music development",description:"Original lyrics, musical concepts and AI-assisted song development for creative projects."},
+ {number:"10",icon:Headphones,title:"Audio & sound production",description:"Voice development, dialogue editing, sound effects, music editing and digital audio tours."},
+ {number:"11",icon:Footprints,title:"Dance & preschool choreography",description:"Custom age-appropriate choreography and recorded instructional routines for school performances, graduations and holiday shows."},
+ {number:"12",icon:Camera,title:"Photography & event documentation",description:"Live performance photography, event imagery and documentation."},
+ {number:"13",icon:GraduationCap,title:"Educational experiences & workshops",description:"Creative curriculum, workshop development, educational activities and facilitation."},
 ];
 
 const testimonials = [

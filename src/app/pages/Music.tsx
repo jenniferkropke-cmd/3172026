@@ -57,6 +57,12 @@ export default function Music() {
           </div>
         </section>
 
+        <section className="bg-slate-800 py-10 px-6 text-white">
+          <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center gap-5 justify-between">
+            <div><h2 className="text-2xl font-bold mb-2">Music beyond my independent releases</h2><p className="text-slate-300">Explore my original lyric writing, musical development for American Dance Party for Kids, and music for dance and performance.</p></div>
+            <Link to="/portfolio?discipline=music" className="shrink-0 inline-block px-6 py-3 rounded-lg bg-purple-700 text-white font-semibold hover:bg-purple-600">Explore music portfolio →</Link>
+          </div>
+        </section>
         {/* MUSIC SECTION */}
         <section className="py-16 bg-gradient-to-b from-gray-900 to-slate-900">
 
@@ -327,3 +333,4 @@ export default function Music() {
     </div>
   );
 }
+
