@@ -1,29 +1,93 @@
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useState } from "react";
-const items=[
- {title:"Sparkle Square Character Development",category:"Design",description:"Animated character concepts, visual development and show world-building.",url:"/projects/adpkids",image:"/images/portfolio/sparkle-square.webp"},
- {title:"Barb Bailey: Forever Young",category:"Video",description:"Performance footage, short-form video production and live entertainment promotion.",url:"/projects/barry-edwards-productions",image:"/images/portfolio/forever-young.webp"},
- {title:"Choo Choo Larry: All Aboard",category:"Social Media",description:"Series promotion, campaign graphics and audience development.",url:"/projects/barry-edwards-productions",image:"/images/portfolio/larry-all-aboard.webp"},
- {title:"Barb Request Line",category:"Social Media",description:"Interactive promotional graphic encouraging audience participation.",url:"/projects/barry-edwards-productions",image:"/images/portfolio/barb-social.webp"},
- {title:"Meet the Sparkle Square Friends",category:"Branding",description:"Character identity and audience-facing promotional creative.",url:"/projects/adpkids",image:"/images/portfolio/adpkids-social.webp"},
- {title:"American Dance Party for Kids",category:"Entertainment",description:"Show concept, original character development and creative production.",url:"/projects/adpkids",image:"/images/portfolio/adpkids-hero.webp"},
- {title:"BEP Digital Series & Promotions",category:"Video",description:"Cross-platform short-form video and entertainment promotion.",url:"/projects/barry-edwards-productions",image:"/images/portfolio/barb-stage.webp"},
- {title:"Seeds of Service Exhibition",category:"Design",description:"Exhibition visuals, educational materials and workshop development.",url:"/projects/seeds-of-service",image:"/images/uploads/grand-opening-hero.jpg"},
- {title:"Twinkle Toes Today",category:"Branding",description:"Logo design and visual identity for dance education.",url:"/projects/twinkle-toes"},
- {title:"Prestige Transportation Group",category:"Websites",description:"Website design and print collateral.",url:"https://ptglimos.com/"},
- {title:"International Servant Leaders Museum Audio Tour",category:"Interactive Media",description:"Scripted and produced AI-narrated museum audio guide.",url:"https://youraudiotour.com/tours/welcome-86a096b0-4e17-4fe8-b3f8-81c1d99b22bd/"},
- {title:"Say Yes To Childcare",category:"Social Media",description:"Digital campaign strategy and community outreach materials.",url:"/projects/say-yes"},
- {title:"CCAP Multilingual Tutorials",category:"Video",description:"Scripted and produced tutorials about childcare assistance.",url:"https://sayyestochildcare.org/en/families/#online-application"},
- {title:"Kids Academy Virtual Tour",category:"Interactive Media",description:"Interactive digital walkthrough of an early learning center.",url:"https://kidsacademy.love/virtual-tour/"},
- {title:"Seeds of Service Storytelling",category:"Writing",description:"Reflections on exhibition development and community engagement.",url:"/blog/seeds-of-service-grand-opening",image:"/images/uploads/grand-opening-hero.jpg"},
- {title:"Inherited Weather",category:"Music",description:"Independent songwriting, album visuals and artistic storytelling.",url:"/music",image:"/images/uploads/inherited-weather-album.png"},
- {title:"Twinkle Toes Today: Video",category:"Video",description:"Dance education promotional media.",url:"https://www.youtube.com/watch?v=uB4MCvUNo4s"},
- {title:"Choo Choo Larry & Barb Bailey",category:"Social Media",description:"Campaign planning, video promotion and audience development.",url:"/projects/barry-edwards-productions",image:"/images/portfolio/larry-behind-scenes.webp"},
- {title:"ADPKids Episode Development",category:"Writing",description:"Host dialogue, episode scripts and storytelling.",url:"/projects/adpkids",image:"/images/portfolio/beamella.webp"}
-];
-items.sort((a,b)=>Number(["American Dance Party for Kids","BEP Digital Series & Promotions","Seeds of Service Exhibition"].includes(b.title))-Number(["American Dance Party for Kids","BEP Digital Series & Promotions","Seeds of Service Exhibition"].includes(a.title)));
-const categories=["All work","Branding","Design","Video","Websites","Social Media","Entertainment","Writing","Interactive Media","Music"];
-export default function Portfolio(){const [category,setCategory]=useState("All work");const shown=items.filter(x=>category==="All work"||x.category===category);return <div className="min-h-screen flex flex-col"><SEO title="Creative Portfolio | Jennifer Kropke" description="Explore selected examples of creative direction, branding, video, websites, entertainment, music and storytelling." canonical="https://jenniferkropke.com/portfolio"/><Header/><main className="flex-1"><section className="bg-slate-950 text-white px-6 py-20"><div className="max-w-6xl mx-auto"><h1 className="text-5xl md:text-6xl font-bold mb-4">Creative portfolio</h1><p className="text-xl text-slate-300 max-w-3xl">Explore selected work by creative discipline, from visual identity and websites to entertainment development and music.</p></div></section><section className="max-w-6xl mx-auto p-6 py-12"><div className="flex flex-wrap gap-2 mb-8" aria-label="Filter portfolio">{categories.map(c=><button key={c} type="button" aria-pressed={c===category} onClick={()=>setCategory(c)} className={"rounded-full px-4 py-2 border text-sm font-medium "+(c===category?"bg-purple-700 text-white border-purple-700":"bg-white text-slate-800 hover:border-purple-700")}>{c}</button>)}</div><p className="sr-only" aria-live="polite">{shown.length} items shown</p><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{shown.map(item=><article className="rounded-xl overflow-hidden border bg-white flex flex-col" key={item.title}>{item.image?<img src={item.image} loading="lazy" alt={item.title} className={"w-full h-56 "+(item.image.includes("social")||item.image.includes("larry-")?"object-contain bg-slate-950":"object-cover")}/>:<div className="bg-gradient-to-br from-slate-950 to-purple-800 text-white p-6 h-40 flex items-center"><span className="text-2xl font-semibold">{item.title}</span></div>}<div className="flex flex-col flex-1 p-5"><p className="text-xs font-semibold uppercase text-purple-700 mb-2">{item.category}</p><h2 className="text-xl font-semibold mb-2">{item.title}</h2><p className="text-gray-600 mb-4">{item.description}</p>{item.url.startsWith("/")?<Link className="mt-auto text-purple-700 font-semibold hover:underline" to={item.url}>Explore work →</Link>:<a className="mt-auto text-purple-700 font-semibold hover:underline" href={item.url} target="_blank" rel="noreferrer">Explore work ↗</a>}</div></article>)}</div></section><section className="bg-purple-50 text-center py-12 px-6"><h2 className="text-3xl font-bold mb-4">Let's create something together.</h2><Link to="/contact" className="inline-block px-6 py-3 bg-purple-700 text-white rounded-lg font-semibold">Start a project</Link></section></main><Footer/></div>;}
+import { Search, SlidersHorizontal, ChevronDown, ChevronUp, ArrowUpRight } from "lucide-react";
+import { disciplines, projects, portfolioWork, type PortfolioWork } from "../data/creative-projects";
+
+const labelFor = (id:string) => disciplines.find(d=>d.id===id)?.label ?? id;
+
+function WorkCard({item,showImage}:{item:PortfolioWork;showImage:boolean}) {
+  return <article className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+    {showImage && item.image && <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="w-full h-40 object-contain bg-slate-950" />}
+    <div className="p-5 flex flex-col flex-1">
+      <h3 className="text-lg font-semibold text-slate-950 leading-snug">{item.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600 flex-1">{item.description}</p>
+      <div className="flex flex-wrap gap-1.5 mt-4">{item.tags.map(tag=><span key={tag} className="rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-800">{labelFor(tag)}</span>)}</div>
+      {item.url ? item.url.startsWith("/") ? <Link to={item.url} className="mt-4 text-sm font-semibold text-purple-700 hover:underline">{item.linkLabel || "Explore work"} →</Link> : <a href={item.url} target="_blank" rel="noreferrer" className="mt-4 text-sm font-semibold text-purple-700 hover:underline">{item.linkLabel || "Explore work"} ↗</a> : <Link to={"/projects/"+item.project+"#work-"+item.id} className="mt-4 text-sm font-semibold text-purple-700 hover:underline">View contribution →</Link>}
+    </div>
+  </article>;
+}
+
+export default function Portfolio(){
+  const [params,setParams] = useSearchParams();
+  const requested = params.get("discipline") || "all";
+  const selected = disciplines.some(d=>d.id===requested) ? requested : "all";
+  const projectFilter = params.get("project") || "all";
+  const [query,setQuery]=useState("");
+  const [expanded,setExpanded]=useState<Set<string>>(new Set());
+  const setFilter=(key:string,value:string)=>{
+    const next = new URLSearchParams(params);
+    if(value==="all")next.delete(key); else next.set(key,value);
+    setExpanded(new Set()); setParams(next,{preventScrollReset:true});
+  };
+  const clear=()=>{setQuery("");setParams({},{preventScrollReset:true});setExpanded(new Set());};
+  const matches=portfolioWork.filter(item=>{
+    const project=projects.find(p=>p.slug===item.project);
+    const searchable=[item.title,item.description,project?.title,project?.status,...item.tags.map(labelFor)].join(" ").toLowerCase();
+    return (selected==="all" || item.tags.some(tag=>tag===selected)) && (projectFilter==="all" || item.project===projectFilter) && searchable.includes(query.trim().toLowerCase());
+  });
+  const groups=projects.map(project=>({project,items:matches.filter(item=>item.project===project.slug)})).filter(group=>group.items.length);
+  const filtered=selected!=="all"||projectFilter!=="all"||query.trim()!=="";
+  return <div className="min-h-screen flex flex-col">
+    <SEO title="Creative Portfolio | Jennifer Kropke" description="Explore creative work by discipline: music and songwriting, dance and choreography, design, photography, audio, video, websites and entertainment." canonical="https://jenniferkropke.com/portfolio"/>
+    <Header/>
+    <main className="flex-1 bg-slate-50">
+      <section className="bg-gradient-to-br from-slate-950 via-violet-950 to-purple-900 text-white px-6 py-16 md:py-20">
+        <div className="max-w-6xl mx-auto">
+          
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-5">Creative portfolio</h1>
+          <p className="text-xl text-slate-200 max-w-3xl">From writing original songs and creating choreography to building brands, producing shows and designing digital experiences. Explore individual contributions, grouped by the projects that brought them to life.</p>
+          <div className="flex flex-wrap gap-4 mt-7"><Link to="/projects" className="rounded-lg bg-white text-slate-950 px-5 py-3 font-semibold">Explore full projects</Link><Link to="/contact" className="border border-purple-300 rounded-lg px-5 py-3 font-semibold hover:bg-white/10">Let's work together</Link></div>
+        </div>
+      </section>
+      <section className="max-w-6xl mx-auto px-6 pt-10 pb-16">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 md:p-7 shadow-sm">
+          <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><SlidersHorizontal className="w-5 h-5 text-purple-700"/> Browse by discipline</h2>
+          <div className="flex flex-wrap gap-2" aria-label="Filter by creative discipline">
+            {[{id:"all",label:"All work"},...disciplines].map(d=><button key={d.id} type="button" aria-pressed={selected===d.id} onClick={()=>setFilter("discipline",d.id)} className={"rounded-full px-4 py-2 border text-sm font-medium focus-visible:ring-2 focus-visible:ring-purple-600 "+(selected===d.id?"bg-purple-700 text-white border-purple-700":"bg-white text-slate-700 border-slate-200 hover:border-purple-600")}>{d.label}</button>)}
+          </div>
+          <div className="grid md:grid-cols-[1fr_1fr_auto] gap-4 mt-6 items-end">
+            <label className="block"><span className="text-sm font-semibold text-slate-700">Search work</span><div className="flex items-center border border-slate-300 rounded-lg mt-1 px-3"><Search className="w-4 h-4 text-slate-500 shrink-0"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. songwriting, virtual tour, choreography" className="w-full p-3 bg-transparent text-sm outline-none focus-visible:ring-2 focus-visible:ring-purple-500"/></div></label>
+            <label className="block"><span className="text-sm font-semibold text-slate-700">Project</span><select className="mt-1 w-full border border-slate-300 bg-white rounded-lg p-3 text-sm focus:ring-purple-600" value={projectFilter} onChange={e=>setFilter("project",e.target.value)}><option value="all">All projects</option>{projects.map(p=><option key={p.slug} value={p.slug}>{p.title}</option>)}</select></label>
+            {filtered&&<button type="button" onClick={clear} className="p-3 font-semibold text-sm text-purple-700 hover:underline">Clear filters</button>}
+          </div>
+        </div>
+        <p aria-live="polite" className="text-sm text-slate-600 mt-6 mb-7">{matches.length} creative contributions across {groups.length} {groups.length===1?"project":"projects"}{selected!=="all"?" · "+labelFor(selected):""}</p>
+        {!groups.length&&<div className="bg-white rounded-xl border p-10 text-center"><h3 className="text-xl font-semibold">No matching work</h3><p className="text-gray-600 mt-2">Try a different search or discipline.</p><button onClick={clear} className="text-purple-700 font-semibold mt-4">Clear filters</button></div>}
+        <div className="space-y-10">
+          {groups.map(({project,items})=>{
+            const isExpanded=filtered||expanded.has(project.slug);
+            const visible=isExpanded?items:items.slice(0,3);
+            return <section key={project.slug} aria-labelledby={"group-"+project.slug} className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+              <div className="flex flex-col sm:flex-row bg-slate-950 text-white">
+                {project.image&&<img className="h-44 sm:w-52 sm:h-auto sm:max-h-52 object-cover" src={project.image} alt={project.title} loading="lazy"/>}
+                <div className="flex-1 p-6 md:p-7">
+                  <p className="text-sm text-purple-200 font-semibold mb-2">{project.status}</p>
+                  <h2 id={"group-"+project.slug} className="text-2xl font-bold">{project.title}</h2>
+                  <p className="text-slate-300 mt-2 text-sm">{project.role}</p>
+                  <Link to={"/projects/"+project.slug} className="inline-flex gap-2 items-center text-purple-100 font-semibold hover:underline mt-4">Full project <ArrowUpRight className="w-4 h-4"/></Link>
+                </div>
+              </div>
+              <div className="p-4 md:p-6 bg-slate-50"><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{visible.map(item=><WorkCard key={item.id} item={item} showImage={filtered}/>)}</div>
+              {!filtered&&items.length>3&&<button aria-expanded={isExpanded} type="button" onClick={()=>setExpanded(old=>{const next=new Set(old);next.has(project.slug)?next.delete(project.slug):next.add(project.slug);return next;})} className="mt-5 w-full flex justify-center items-center gap-2 text-purple-800 rounded-lg border border-purple-200 bg-white px-4 py-3 font-semibold hover:bg-purple-50">{isExpanded?"Show fewer contributions":"Show all "+items.length+" contributions"} {isExpanded?<ChevronUp className="w-4 h-4"/>:<ChevronDown className="w-4 h-4"/>}</button>}
+              </div>
+            </section>;
+          })}
+        </div>
+      </section>
+      <section className="bg-purple-50 text-center py-12 px-6"><h2 className="text-3xl font-bold mb-4">Let's create something together.</h2><Link to="/contact" className="inline-block px-6 py-3 bg-purple-700 text-white rounded-lg font-semibold">Start a project</Link></section>
+    </main><Footer/>
+  </div>;
+}
