@@ -1,12 +1,13 @@
-export type CreativeProject = { slug: string; title: string; role: string; status: string; description: string; image?: string; link?: string; highlights: {title:string; text:string; url?:string}[] };
+export type ProjectMediaItem = { title:string; image:string; alt:string; caption:string; video?:string };
+export type CreativeProject = { slug: string; title: string; role: string; status: string; description: string; image?: string; media?: ProjectMediaItem[]; link?: string; highlights: {title:string; text:string; url?:string}[] };
 export const projects: CreativeProject[] = [
- {slug:"adpkids",title:"American Dance Party for Kids",role:"Creative development & show production",status:"In development · Barry Edwards Productions LLC",description:"An interactive children's entertainment experience combining dance, music, animated storytelling and live audience participation. I contribute to the creative development and production of a show that encourages children to move, connect and lead with kindness.",highlights:[
+ {slug:"adpkids",title:"American Dance Party for Kids",role:"Creative development & show production",status:"In development · Barry Edwards Productions LLC",image:"/images/portfolio/adpkids-hero.webp",description:"An interactive children's entertainment experience combining dance, music, animated storytelling and live audience participation. I contribute to the creative development and production of a show that encourages children to move, connect and lead with kindness.",highlights:[
  {title:"Concept & world building",text:"Show format, Sparkle Square, original character concepts and segment development."},
  {title:"Scriptwriting & songwriting",text:"Episode scripts, host dialogue, character scenes and original song lyrics with AI-assisted music development."},
  {title:"Multimedia production",text:"Animated sequences, visual assets, transitions and production cue planning."},
  {title:"Audience experience",text:"Interactive segments, educational materials, branding concepts and digital promotion."}
  ]},
- {slug:"barry-edwards-productions",title:"Barry Edwards Productions LLC",role:"Executive Producer, Digital Media & Audience Engagement",status:"Current",image:"/images/uploads/barry-edwards-productions.jpg",link:"https://bep.llc/",description:"Chicago-based entertainment and media production encompassing original digital programming, live entertainment and family-focused projects. My work connects creative direction, cross-platform content production and audience development.",highlights:[
+ {slug:"barry-edwards-productions",title:"Barry Edwards Productions LLC",role:"Executive Producer, Digital Media & Audience Engagement",status:"Current",image:"/images/portfolio/barb-stage.webp",link:"https://bep.llc/",description:"Chicago-based entertainment and media production encompassing original digital programming, live entertainment and family-focused projects. My work connects creative direction, cross-platform content production and audience development.",highlights:[
  {title:"Barb Bailey",text:"Promotional graphics, reels, ticket campaigns and publicity for The Night That Never Was and Forever Young.",url:"https://www.youtube.com/@BarryEdwardsPro"},
  {title:"Choo Choo Larry",text:"Model train content, short-form video, series promotion and audience development.",url:"https://www.youtube.com/@BarryEdwardsPro"},
  {title:"Inside Chicago with Barry",text:"Digital series development and Chicago storytelling.",url:"https://www.youtube.com/@BarryEdwardsPro"},
@@ -47,6 +48,38 @@ export const projects: CreativeProject[] = [
  {title:"Business cards",text:"Designed print collateral aligned with the company's visual identity."}
  ]}
 ];
+const asset = (name:string) => "/images/portfolio/" + name + ".webp";
+const still = (name:string,title:string,alt:string,caption:string):ProjectMediaItem => ({title,image:asset(name),alt,caption});
+const clip = (name:string,title:string,alt:string,caption:string):ProjectMediaItem => ({...still(name,title,alt,caption),video:"/images/portfolio/"+name+".mp4"});
+const seed = (name:string,title:string,alt:string,caption:string):ProjectMediaItem => ({title,image:"/images/uploads/"+name+".jpg",alt,caption});
+const galleries: Record<string,ProjectMediaItem[]> = {
+  "adpkids": [
+    still("adpkids-hero","Welcome to Sparkle Square","Beamella, Discobini and Boombixi in a neon dance plaza","Visual development for the show's animated world."),
+    clip("adpkids-preview","Animated dance preview","Animated characters dancing in a colorful setting","A silent excerpt of promotional animation."),
+    still("sparkle-square","Sparkle Square in motion","A collage of three colorful animated dance party scenes","Environment design and story development."),
+    still("beamella","Beamella","Beamella character design sheet","Selected character visual development."),
+    still("discobini","Discobini","Discobini disco-ball character design sheet","Selected character visual development."),
+    still("boombixi","Boombixi","Boombixi boombox character design sheet","Selected character visual development."),
+    still("adpkids-social","Meet the Sparkle Square friends","Social graphic inviting viewers to choose a character","Audience engagement and promotional creative.")
+  ],
+  "barry-edwards-productions": [
+    still("forever-young","Forever Young","Barb Bailey performing onstage at the Gateway Lounge","Live entertainment event photography."),
+    clip("barb-preview","Barb Bailey performance reel","Vertical performance video of Barb Bailey onstage","Silent excerpt of short-form entertainment promotion."),
+    still("barb-social","Barb Request Line","Social graphic asking audiences which song Barb should sing next","Audience engagement campaign creative."),
+    still("larry-all-aboard","Choo Choo Larry: All Aboard","Model railroad surrounded by garden greenery with promotional typography","Series branding and launch promotion."),
+    clip("larry-preview","Choo Choo Larry promo","Animated vertical model railroad promotional graphic","Silent promotional preview."),
+    still("larry-behind-scenes","Behind the scenes","Production team filming at the Chicago Botanic Garden","Behind-the-scenes storytelling and social creative.")
+  ],
+  "seeds-of-service": [
+    seed("grand-opening-hero","Grand opening","Seeds of Service exhibition opening","Documentation of the exhibition launch."),
+    seed("community-tree-wide","Community tree","Interactive community tree installation","A participatory exhibition experience."),
+    seed("empathy-room-wide","Empathy","View of the empathy exhibition room","Exhibition storytelling and educational experience."),
+    seed("listening-room-wide","Listening","View of the listening exhibition room","Immersive learning and reflection."),
+    seed("hopeful-vision-detail","Hopeful vision","Detail of a hopeful vision exhibition display","Exhibition materials and storytelling."),
+    seed("stewardship-room-wide","Stewardship","View of the stewardship exhibition room","Exploring leadership and care through exhibition design.")
+  ]
+};
+for (const project of projects) project.media = galleries[project.slug];
 export const featuredProjects = projects.slice(0,4);
 export const services = [
  {title:"Creative direction & consulting",description:"Concept development, creative strategy, campaign planning and brand positioning."},
