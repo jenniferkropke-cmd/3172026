@@ -1,5 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import Home from "./pages/Home";
+import About from "./pages/About";
+import Portfolio from "./pages/Portfolio";
+import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
@@ -9,6 +12,9 @@ import Music from "./pages/Music";
 import Licensing from "./pages/Licensing";
 
 export const router = createBrowserRouter([
+  { path: "/about", Component: About },
+  { path: "/portfolio", Component: Portfolio },
+  { path: "/projects/:slug", Component: ProjectDetail },
   {
     path: "/",
     Component: Home,

@@ -53,6 +53,7 @@ export default function Music() {
             <p className="text-xl text-white/80">
               Jennifer Kropke
             </p>
+            <Link to="/licensing" className="inline-block mt-6 px-6 py-3 rounded-lg border border-teal-200 text-teal-200 font-semibold hover:bg-white/10">Music licensing →</Link>
           </div>
         </section>
 
@@ -303,7 +304,7 @@ export default function Music() {
               </h2>
 
               <p className="text-gray-400 text-lg">
-                15 tracks exploring trauma, healing, and resilience
+                15 tracks: 11 songs and 4 interludes exploring trauma, healing, and resilience
               </p>
             </div>
 

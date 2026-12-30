@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Link } from "react-router";
@@ -6,7 +7,11 @@ import { SEO } from "../components/SEO";
 import { getAllPosts } from "../data/blog-posts";
 
 export default function Blog() {
-  const posts = getAllPosts();
+  const allPosts = getAllPosts();
+  const categories = ["All posts","Music & songwriting","Creative process","Community & leadership","Motherhood & life","Personal growth"];
+  const [category,setCategory]=useState("All posts");
+  const matchTags: Record<string, string[]> = {"Music & songwriting":["music","songwriting","inherited weather"],"Creative process":["creativity","marketing","design","dance","behind the scenes"],"Community & leadership":["seeds of service","servant leadership","community"],"Motherhood & life":["motherhood","family","parenting"],"Personal growth":["personal growth","healing","self development","breaking patterns"]};
+  const posts = allPosts.filter(post=>category==="All posts" || (post.tags||[]).some(tag=>matchTags[category]?.includes(tag.toLowerCase())));
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -38,9 +43,10 @@ export default function Blog() {
             </p>
           </div>
 
+          <div className="flex flex-wrap gap-2 mb-8" aria-label="Filter blog posts">{categories.map(c=><button key={c} aria-pressed={c===category} type="button" onClick={()=>setCategory(c)} className={"rounded-full px-4 py-2 text-sm border "+(c===category?"bg-purple-700 text-white border-purple-700":"bg-white text-gray-700 hover:border-purple-700")}>{c}</button>)}</div>
           {posts.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-gray-500">No blog posts yet. Check back soon!</p>
+              <p className="text-gray-500">No posts in this category yet.</p>
             </div>
           ) : (
             <div className="space-y-8">
