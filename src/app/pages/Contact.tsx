@@ -105,7 +105,11 @@ export default function Contact() {
                 "Creative Collaborations",
                 "Speaking Engagements",
                 "Creative Direction",
-                "Video Projects"
+                "Video Projects",
+                "Songwriting & Audio Production",
+                "Dance & Preschool Choreography",
+                "Photography",
+                "Educational Workshops"
               ].map((item) => (
                 <span
                   key={item}
@@ -241,6 +245,11 @@ export default function Contact() {
                         <option value="social">Social Media Content</option>
                         <option value="branding">Brand Identity</option>
                         <option value="event">Event Documentation</option>
+                        <option value="choreography">Dance & Preschool Choreography</option>
+                        <option value="songwriting">Songwriting & Music Development</option>
+                        <option value="audio">Audio & Sound Production</option>
+                        <option value="photography">Photography</option>
+                        <option value="education">Educational Experiences & Workshops</option>
                       </optgroup>
 
                       <option value="other">Other</option>
@@ -391,3 +400,4 @@ export default function Contact() {
     </div>
   );
 }
+
