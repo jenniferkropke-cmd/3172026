@@ -64,7 +64,7 @@ export default function Contact() {
     <div className="min-h-screen flex flex-col bg-gray-50">
       <SEO
         title="Contact - Jennifer Kropke"
-        description="Contact Jennifer Kropke for podcast appearances, interviews, music licensing, collaborations, speaking engagements, and creative projects."
+        description="Inquire about freelance creative direction, branding, digital media, video production, web design, entertainment development, or music licensing."
         canonical="https://jenniferkropke.com/contact"
         keywords="Jennifer Kropke contact, podcast guest, music licensing, artist interview, creative collaboration, speaking engagement"
       />
@@ -77,13 +77,11 @@ export default function Contact() {
           {/* HERO */}
           <div className="text-center mb-14">
             <h1 className="text-5xl md:text-6xl font-semibold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Let's Connect
+              Let's Work Together
             </h1>
 
             <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Interested in music licensing, podcast appearances, interviews,
-              speaking engagements, creative collaborations, or creative services?
-              I'd love to hear from you.
+              Have a creative project in mind? Tell me what you're envisioning, whether it's a new brand, website, video, show concept or digital campaign.
             </p>
           </div>
 
@@ -95,6 +93,11 @@ export default function Contact() {
 
             <div className="flex flex-wrap gap-3">
               {[
+                "Creative Direction & Consulting",
+                "Branding & Graphic Design",
+                "Website Development",
+                "Digital Media Strategy",
+                "Entertainment Development",
                 "Podcast Appearances",
                 "Interviews",
                 "Press Features",
@@ -229,7 +232,11 @@ export default function Contact() {
                       </optgroup>
 
                       <optgroup label="Creative Services">
-                        <option value="video">Video Production</option>
+                        <option value="creative-direction">Creative Direction & Consulting</option>
+                      <option value="entertainment">Entertainment / Show Development</option>
+                      <option value="writing">Writing & Storytelling</option>
+                      <option value="interactive">Interactive Media</option>
+                      <option value="video">Video Production</option>
                         <option value="website">Website Design</option>
                         <option value="social">Social Media Content</option>
                         <option value="branding">Brand Identity</option>

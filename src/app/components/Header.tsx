@@ -8,21 +8,21 @@ export function Header() {
 
   const navLinks = [
     { path: "/", label: "Home" },
+    { path: "/about", label: "About" },
     { path: "/projects", label: "Projects" },
+    { path: "/portfolio", label: "Portfolio" },
     { path: "/services", label: "Services" },
     { path: "/music", label: "Music" },
-    { path: "/licensing", label: "Licensing" },
-    { path: "/contact", label: "Contact" },
     { path: "/blog", label: "Blog" },
+    { path: "/contact", label: "Let’s work together" },
   ];
 
   const isActive = (path: string) => {
     if (path === "/blog") {
       return location.pathname.startsWith("/blog");
     }
-    if (path === "/music") {
-      return location.pathname === "/music";
-    }
+    if (path === "/music") return ["/music", "/licensing"].includes(location.pathname);
+    if (path === "/projects") return location.pathname.startsWith("/projects");
     if (path === "/licensing") {
       return location.pathname === "/licensing";
     }
@@ -38,13 +38,14 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm transition-colors ${
-                  isActive(link.path)
+                aria-current={isActive(link.path) ? "page" : undefined}
+                className={`text-sm transition-colors ${link.path === "/contact" ? "bg-purple-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-800" : ""} ${
+                  link.path === "/contact" ? "" : isActive(link.path)
                     ? "text-gray-900 font-medium"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
@@ -56,9 +57,9 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Toggle menu" aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -70,12 +71,13 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-gray-200">
+          <nav className="lg:hidden py-4 border-t border-gray-200">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
+                aria-current={isActive(link.path) ? "page" : undefined}
                 className={`block py-2 text-sm ${
                   isActive(link.path)
                     ? "text-gray-900 font-medium"

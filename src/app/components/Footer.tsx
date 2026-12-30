@@ -30,7 +30,7 @@ export function Footer() {
               RSS Feed
             </a>
           </div>
-          <p className="text-sm text-gray-500">©2018 by Jennifer Kropke</p>
+          <div className="flex flex-wrap gap-4 items-center text-sm text-gray-600"><a href="/licensing" className="hover:underline">Music licensing</a><a href="/contact" className="hover:underline">Contact</a><p className="text-gray-500">©2018–{new Date().getFullYear()} Jennifer Kropke</p></div>
         </div>
       </div>
       <MetricoolTracker />
